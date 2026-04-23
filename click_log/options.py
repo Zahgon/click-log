@@ -27,14 +27,5 @@ def simple_verbosity_option(logger=None, *names, **kwargs):
     logger = _normalize_logger(logger)
 
     def decorator(f):
-        def _set_level(ctx, param, value):
-            x = getattr(logging, value.upper(), None)
-            if x is None:
-                raise click.BadParameter(
-                    'Must be CRITICAL, ERROR, WARNING, INFO or DEBUG, not {}'
-                    .format(value)
-                )
-            logger.setLevel(x)
-
-        return click.option(*names, callback=_set_level, **kwargs)(f)
+        pass
     return decorator

@@ -19,27 +19,14 @@ class ColorFormatter(logging.Formatter):
     }
 
     def format(self, record):
-        if not record.exc_info:
-            level = record.levelname.lower()
-            msg = record.getMessage()
-            if level in self.colors:
-                prefix = click.style('{}: '.format(level),
-                                     **self.colors[level])
-                msg = '\n'.join(prefix + x for x in msg.splitlines())
-            return msg
-        return logging.Formatter.format(self, record)
+        pass
 
 
 class ClickHandler(logging.Handler):
     _use_stderr = True
 
     def emit(self, record):
-        try:
-            msg = self.format(record)
-            level = record.levelname.lower()
-            click.echo(msg, err=self._use_stderr)
-        except Exception:
-            self.handleError(record)
+        pass
 
 
 _default_handler = ClickHandler()
